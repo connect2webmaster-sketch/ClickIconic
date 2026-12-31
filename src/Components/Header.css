@@ -1,0 +1,265 @@
+
+/* =========================================
+   CLICKICONIC - FLOATING GLASS HEADER
+========================================= */
+
+.site-header {
+  width: 100%;
+  position: relative;
+  z-index: 1000;
+  padding: 24px 35px;
+  background: #f5f5f6;
+}
+
+/* MAIN CAPSULE */
+
+.header-container {
+  width: 100%;
+  max-width: 1440px;
+  min-height: 76px;
+  margin: 0 auto;
+  padding: 10px 13px 10px 24px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+
+  background: rgba(255, 255, 255, 0.66);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  border-radius: 100px;
+
+  box-shadow:
+    0 4px 8px rgba(0, 0, 0, 0.04),
+    0 14px 30px rgba(0, 0, 0, 0.07),
+    inset 0 1px 2px rgba(255, 255, 255, 0.9);
+}
+
+/* LOGO */
+
+.header-logo {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.header-logo img {
+  width: 175px;
+  max-height: 60px;
+  object-fit: contain;
+}
+
+/* NAVIGATION */
+
+.desktop-navigation {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+}
+
+.desktop-navigation a {
+  padding: 13px 14px;
+  color: #555;
+  font-family: "Montserrat Alternates", sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  text-decoration: none;
+  border-radius: 50px;
+  transition: all 0.3s ease;
+}
+
+.desktop-navigation a:hover {
+  color: #111;
+  background: rgba(0, 0, 0, 0.055);
+}
+
+/* WHATSAPP BUTTON */
+
+.header-cta {
+  min-height: 48px;
+  padding: 0 22px;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+
+  background: #111;
+  color: #fff;
+
+  border: 1px solid #111;
+  border-radius: 50px;
+
+  font-family: "Montserrat Alternates", sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  text-decoration: none;
+
+  box-shadow: 0 3px 7px rgba(0, 0, 0, 0.12);
+  transition: all 0.3s ease;
+}
+
+.header-cta:hover {
+  background: #fff;
+  color: #111;
+  transform: translateY(-2px);
+}
+
+.header-cta svg {
+  transition: transform 0.3s ease;
+}
+
+.header-cta:hover svg {
+  transform: translate(3px, -3px);
+}
+
+/* MOBILE BUTTON */
+
+.mobile-menu-button {
+  display: none;
+  width: 45px;
+  height: 45px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #ddd;
+  border-radius: 50%;
+  background: #fff;
+  color: #111;
+  cursor: pointer;
+}
+
+/* MOBILE MENU */
+
+.mobile-navigation {
+  display: none;
+}
+
+/* TABLET */
+
+@media (max-width: 1150px) {
+  .site-header {
+    padding-left: 22px;
+    padding-right: 22px;
+  }
+
+  .header-container {
+    gap: 12px;
+    padding-left: 18px;
+  }
+
+  .header-logo img {
+    width: 145px;
+  }
+
+  .desktop-navigation {
+    gap: 0;
+  }
+
+  .desktop-navigation a {
+    padding: 12px 9px;
+    font-size: 11px;
+  }
+
+  .header-cta {
+    padding: 0 15px;
+    font-size: 11px;
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 900px) {
+  .site-header {
+    padding: 15px 18px;
+  }
+
+  .header-container {
+    min-height: 70px;
+    padding: 9px 15px 9px 20px;
+  }
+
+  .header-logo img {
+    width: 155px;
+    max-height: 52px;
+  }
+
+  .desktop-navigation,
+  .header-cta {
+    display: none;
+  }
+
+  .mobile-menu-button {
+    display: flex;
+  }
+
+  .mobile-navigation {
+    position: absolute;
+    top: calc(100% - 5px);
+    left: 18px;
+    right: 18px;
+
+    padding: 15px 20px 22px;
+
+    background: rgba(255, 255, 255, 0.97);
+    backdrop-filter: blur(18px);
+    border: 1px solid #e8e8e8;
+    border-radius: 22px;
+
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+
+    flex-direction: column;
+  }
+
+  .mobile-navigation.active {
+    display: flex;
+  }
+
+  .mobile-navigation a {
+    min-height: 52px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    color: #222;
+    font-family: "Montserrat Alternates", sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+
+    border-bottom: 1px solid #eee;
+  }
+
+  .mobile-navigation .mobile-contact-link {
+    min-height: 48px;
+    margin-top: 15px;
+    padding: 0 16px;
+
+    background: #111;
+    color: #fff;
+    border: 1px solid #111;
+    border-radius: 50px;
+  }
+}
+
+/* SMALL MOBILE */
+
+@media (max-width: 480px) {
+  .site-header {
+    padding: 12px;
+  }
+
+  .header-container {
+    min-height: 65px;
+    padding-left: 15px;
+  }
+
+  .header-logo img {
+    width: 140px;
+  }
+}
