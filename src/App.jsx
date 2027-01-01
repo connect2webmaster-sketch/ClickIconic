@@ -1,6 +1,12 @@
+
+import { Routes, Route } from 'react-router-dom'
+
 import Header from './Components/Header'
 import Footer from './Components/Footer'
+
 import Home from './Pages/Home'
+import Showcase from './Pages/Showcase'
+
 import './App.css'
 
 function App() {
@@ -9,7 +15,10 @@ function App() {
       <Header />
 
       <main>
-         <Home />
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/showcase" element={<Showcase />} />
+        </Routes>
       </main>
 
       <Footer />

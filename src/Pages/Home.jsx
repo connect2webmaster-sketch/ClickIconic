@@ -160,7 +160,6 @@ function Home() {
           currencyMap[countryCode] ||
           'INR'
 
-        // GET LIVE EXCHANGE RATES AGAINST USD
         const rateResponse = await fetch(
           'https://open.er-api.com/v6/latest/USD'
         )
@@ -246,6 +245,32 @@ function Home() {
   }, [])
 
   const activeProject = portfolio[activeSuccessIndex]
+
+  const showPreviousSuccess = () => {
+    setActiveSuccessIndex((current) =>
+      (current - 1 + portfolio.length) % portfolio.length
+    )
+  }
+
+  const showNextSuccess = () => {
+    setActiveSuccessIndex((current) =>
+      (current + 1) % portfolio.length
+    )
+  }
+
+  // =========================================
+  // CLIENT INITIALS
+  // =========================================
+
+  const clientInitials = activeProject
+    ? activeProject.title
+        .split(' ')
+        .filter(Boolean)
+        .slice(0, 2)
+        .map((word) => word[0])
+        .join('')
+        .toUpperCase()
+    : ''
 
   // =========================================
   // HERO SECTION
@@ -669,14 +694,18 @@ function Home() {
       </section>
 
       {/* =====================================
-          SUCCESS STORIES
-          CLIENT-PERSPECTIVE TESTIMONIALS
+          PREMIUM CLIENT TESTIMONIALS
       ===================================== */}
 
-      <section className="success-section">
+      <section className="success-section success-section-premium">
+
+        {/* SECTION INTRO */}
 
         <div className="success-intro">
-          <span className="eyebrow">Client Testimonials</span>
+
+          <span className="eyebrow">
+            Client Testimonials
+          </span>
 
           <h2>
             Our Work.
@@ -695,52 +724,160 @@ function Home() {
           >
             View All Projects <ArrowRight size={15} />
           </a>
+
         </div>
 
         {activeProject && (
-          <>
-            {/* PROJECT IMAGE */}
+          <div className="success-showcase">
 
-            <div className="success-image">
+            {/* PROJECT IMAGE PANEL */}
+
+            <div className="success-image success-image-premium">
+
               <img
                 key={activeProject.image}
                 src={activeProject.image}
                 alt={`${activeProject.title} website project`}
               />
+
+              <div className="success-image-overlay">
+
+                <span>Featured Website Project</span>
+
+                <h3>{activeProject.title}</h3>
+
+                <a href="/showcase">
+                  Explore Project
+                  <ArrowUpRight size={15} />
+                </a>
+
+              </div>
+
             </div>
 
-            {/* CLIENT-PERSPECTIVE TESTIMONIAL */}
+            {/* PREMIUM TESTIMONIAL CARD */}
 
-            <div className="testimonial">
+            <article className="testimonial testimonial-premium">
 
-              <Quote size={27} />
+              <div className="testimonial-topline">
+
+                <span className="testimonial-label">
+                  <span className="testimonial-label-dot" />
+                  Client Experience
+                </span>
+
+                <Quote
+                  className="testimonial-quote-icon"
+                  size={34}
+                />
+
+              </div>
 
               <span className="eyebrow">
                 What They Say About ClickIconic
               </span>
 
-              <h3>{activeProject.title}</h3>
+              <h3>
+                A word from {activeProject.title}
+              </h3>
 
-              <blockquote>
+              <blockquote key={activeSuccessIndex}>
                 “{activeProject.testimonial}”
               </blockquote>
 
-              <div className="testimonial-person">
+              {/* CLIENT DETAILS */}
 
-                <strong>{activeProject.title}</strong>
+              <div className="testimonial-divider" />
 
-                <span>
-                  ClickIconic Client
-                </span>
+              <div className="testimonial-footer">
+
+                <div className="testimonial-client-avatar">
+                  {clientInitials}
+                </div>
+
+                <div className="testimonial-person">
+
+                  <strong>{activeProject.title}</strong>
+
+                  <span>
+                    Client · Website Design Project
+                  </span>
+
+                </div>
+
+                <div className="testimonial-project-tag">
+                  <span>PROJECT</span>
+                  <strong>
+                    {String(activeSuccessIndex + 1).padStart(2, '0')}
+                  </strong>
+                </div>
 
               </div>
 
-              <div className="success-project-count">
-                Project {activeSuccessIndex + 1} / {portfolio.length}
+              {/* TESTIMONIAL NAVIGATION */}
+
+              <div className="testimonial-navigation">
+
+                <div className="testimonial-counter">
+                  <strong>
+                    {String(activeSuccessIndex + 1).padStart(2, '0')}
+                  </strong>
+
+                  <span>
+                    / {String(portfolio.length).padStart(2, '0')}
+                  </span>
+                </div>
+
+                <div className="testimonial-dots">
+
+                  {portfolio.map((project, index) => (
+                    <button
+                      key={project.title}
+                      type="button"
+                      className={
+                        index === activeSuccessIndex
+                          ? 'testimonial-dot active'
+                          : 'testimonial-dot'
+                      }
+                      aria-label={`Show testimonial ${index + 1}: ${project.title}`}
+                      aria-current={
+                        index === activeSuccessIndex
+                          ? 'true'
+                          : undefined
+                      }
+                      onClick={() => setActiveSuccessIndex(index)}
+                    />
+                  ))}
+
+                </div>
+
+                <div className="testimonial-arrows">
+
+                  <button
+                    type="button"
+                    aria-label="Previous testimonial"
+                    onClick={showPreviousSuccess}
+                    disabled={portfolio.length <= 1}
+                  >
+                    <ChevronLeft size={18} />
+                  </button>
+
+                  <button
+                    type="button"
+                    aria-label="Next testimonial"
+                    onClick={showNextSuccess}
+                    disabled={portfolio.length <= 1}
+                  >
+                    <ChevronRight size={18} />
+                  </button>
+
+                </div>
+
               </div>
 
-            </div>
-          </>
+            </article>
+
+          </div>
         )}
 
         {/* PROJECT BENEFITS */}

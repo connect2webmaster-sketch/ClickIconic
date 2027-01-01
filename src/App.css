@@ -1,63 +1,54 @@
 
-/* =================================
-   CLICKICONIC 2.0
-   APP GLOBAL STYLES
-================================= */
+/* GLOBAL TYPOGRAPHY - CLICKICONIC 2.0 */
 
-#root {
-  width: 100%;
-  min-height: 100vh;
+* {
+  box-sizing: border-box;
+}
+
+body {
   margin: 0;
-  padding: 0;
-}
-
-/* Common Layout */
-
-.app {
-  width: 100%;
-  min-height: 100vh;
-  overflow: hidden;
-}
-
-section {
-  width: 100%;
-}
-
-/* Typography */
-
-h1,
-h2,
-h3,
-h4,
-h5,
-h6 {
   font-family: "Montserrat Alternates", sans-serif;
 }
 
-p,
-span,
-a,
-button,
-input,
-textarea {
-  font-family: "Montserrat Alternates", sans-serif;
+/* LABEL */
+
+.eyebrow,
+.section-label {
+  font-size: 15px;
+  font-weight: 600;
 }
 
-/* Common Container */
+/* H1 */
 
-.container {
-  width: 100%;
-  max-width: 1280px;
-  margin: 0 auto;
-  padding-left: 40px;
-  padding-right: 40px;
+h1 {
+  font-size: 45px;
+  font-weight: 700;
 }
 
-/* Responsive Container */
+/* H2 */
 
-@media (max-width: 768px) {
-  .container {
-    padding-left: 20px;
-    padding-right: 20px;
-  }
+h2 {
+  font-size: 32px;
+  font-weight: 700;
+}
+
+/* BODY TEXT */
+
+p {
+  font-size: 20px;
+  font-weight: 500;
+}
+
+/* CARD HEADING */
+
+h3 {
+  font-size: 19px;
+  font-weight: 600;
+}
+
+/* CARD TEXT */
+
+.card-text {
+  font-size: 17px;
+  font-weight: 500;
 }
