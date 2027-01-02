@@ -970,3 +970,16 @@
     flex-direction: column;
   }
 }
+.showcase-available.is-sold {
+  color: #b42318;
+}
+
+.showcase-available.is-sold i {
+  background: #b42318;
+}
+
+.showcase-sold-label {
+  display: inline-block;
+  color: #b42318;
+  font-weight: 700;
+}

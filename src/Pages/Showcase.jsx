@@ -1,122 +1,36 @@
 
 import { useEffect, useMemo, useState } from "react";
-import { supabase, SHOWCASE_BUCKET } from "../lib/supabase";
+import { useNavigate } from "react-router-dom";
+import { supabase } from "../lib/supabase";
 import "./Showcase.css";
 
-
-// FORMAT COUNTRY / FOLDER NAME
-function formatCountryName(folderName) {
-  const normalized = folderName.toLowerCase().replace(/[-_\s]/g, "");
-
-  const countryNames = {
-    southafrica: "South Africa",
-  };
-
-  if (countryNames[normalized]) {
-    return countryNames[normalized];
-  }
-
-  return folderName
-    .replace(/[-_]/g, " ")
-    .replace(/\b\w/g, (letter) => letter.toUpperCase());
-}
-
-function getTitle(filename) {
-  return filename
-    .replace(/\.[^/.]+$/, "")
-    .replace(/[-_]/g, " ")
-    .replace(/\b\w/g, (letter) => letter.toUpperCase());
-}
-
-// GET COUNTRY FROM SUPABASE FOLDER
-function getCountry(filename, folder = "") {
-  const folderName = folder.split("/")[0].trim();
-
-  // Folder name has priority
-  if (folderName) {
-    return formatCountryName(folderName);
-  }
-
-  // Fallback for images uploaded directly to the root folder
-  const name = filename.toLowerCase();
-
-  if (/south[-_ ]?africa/.test(name)) return "South Africa";
-  if (/kenya/.test(name)) return "Kenya";
-  if (/uganda/.test(name)) return "Uganda";
-  if (/tanzania/.test(name)) return "Tanzania";
-  if (/rwanda/.test(name)) return "Rwanda";
-  if (/europe/.test(name)) return "Europe";
-
-  return "Others";
-}
-
-// FETCH DESIGNS FROM SUPABASE
+// FETCH DESIGNS FROM SUPABASE DATABASE
 async function getShowcaseImages() {
-  const imageExtensions = /\.(png|jpe?g|webp)$/i;
-  const imageFiles = [];
+  const { data, error } = await supabase
+    .from("showcase_designs")
+    .select("id, created_at, title, image_url, category, status")
+    .order("created_at", { ascending: false });
 
-  async function readFolder(folderPath = "") {
-    const { data: items, error } = await supabase.storage
-      .from(SHOWCASE_BUCKET)
-      .list(folderPath, {
-        limit: 1000,
-        sortBy: { column: "name", order: "asc" },
-      });
-
-    if (error) {
-      throw new Error(
-        `Unable to read folder "${folderPath}": ${error.message}`
-      );
-    }
-
-    for (const item of items || []) {
-      const filePath = folderPath
-        ? `${folderPath}/${item.name}`
-        : item.name;
-
-      if (imageExtensions.test(item.name)) {
-        imageFiles.push({
-          name: item.name,
-          folder: folderPath,
-          path: filePath,
-          createdAt: item.created_at || item.updated_at || null,
-        });
-      } else if (!item.id) {
-        // Automatically read every available folder
-        await readFolder(filePath);
-      }
-    }
+  if (error) {
+    throw new Error(
+      `Unable to load showcase designs: ${error.message}`
+    );
   }
 
-  // Start reading from the bucket root
-  await readFolder("");
-
-  const projects = imageFiles.map((file) => {
-    const { data } = supabase.storage
-      .from(SHOWCASE_BUCKET)
-      .getPublicUrl(file.path);
+  const projects = (data || []).map((design) => {
+    const normalizedStatus = String(
+      design.status || "New"
+    ).trim().toLowerCase();
 
     return {
-      id: file.path,
-      title: getTitle(file.name),
-      category: getCountry(file.name, file.folder),
-      image: data.publicUrl,
-      folder: file.folder,
-      createdAt: file.createdAt,
+      id: design.id,
+      title: design.title,
+      category: design.category || "Others",
+      image: design.image_url,
+      status:
+        normalizedStatus === "sold" ? "Sold" : "Available",
+      createdAt: design.created_at,
     };
-  });
-
-  // Sort latest uploaded designs first
-  projects.sort((a, b) => {
-    const dateA = a.createdAt
-      ? new Date(a.createdAt).getTime()
-      : 0;
-
-    const dateB = b.createdAt
-      ? new Date(b.createdAt).getTime()
-      : 0;
-
-    return dateB - dateA;
   });
 
   console.log("Showcase designs:", projects);
@@ -125,15 +39,17 @@ async function getShowcaseImages() {
 }
 
 function Showcase() {
+  const navigate = useNavigate();
+
   const [projects, setProjects] = useState([]);
-  const [selectedCategory, setSelectedCategory] = useState("All Designs");
+  const [selectedCategory, setSelectedCategory] =
+    useState("All Designs");
   const [searchTerm, setSearchTerm] = useState("");
   const [activeIndex, setActiveIndex] = useState(0);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
-  const [selectedProject, setSelectedProject] = useState(null);
 
-  // LOAD PROJECTS
+  // LOAD PROJECTS FROM SUPABASE
   useEffect(() => {
     let isMounted = true;
 
@@ -169,14 +85,15 @@ function Showcase() {
     };
   }, []);
 
-  // DYNAMIC CATEGORIES FROM AVAILABLE PROJECTS
+  // DYNAMIC CATEGORIES FROM DATABASE
   const categories = useMemo(() => {
     const availableCategories = [
       ...new Set(
         projects
           .map((project) => project.category)
           .filter(
-            (category) => category && category !== "Others"
+            (category) =>
+              category && category !== "Others"
           )
       ),
     ].sort((a, b) => a.localeCompare(b));
@@ -184,13 +101,14 @@ function Showcase() {
     return ["All Designs", ...availableCategories];
   }, [projects]);
 
-  // CATEGORY FILTERING
+  // CATEGORY AND SEARCH FILTERING
   const filteredProjects = useMemo(() => {
     const categoryProjects =
       selectedCategory === "All Designs"
         ? projects.slice(0, 3)
         : projects.filter(
-            (project) => project.category === selectedCategory
+            (project) =>
+              project.category === selectedCategory
           );
 
     return categoryProjects.filter((project) =>
@@ -239,6 +157,16 @@ function Showcase() {
           (activeIndex + 1) % filteredProjects.length
         ]
       : null;
+
+  // OPEN AVAILABLE OR SOLD DESIGN DETAILS PAGE
+  const openProjectDetails = (project) => {
+    if (!project) return;
+
+    const pageType =
+      project.status === "Sold" ? "sold" : "available";
+
+    navigate(`/showcase/${pageType}/${project.id}`);
+  };
 
   // SCROLL TO PROJECTS
   const scrollToProjects = () => {
@@ -290,29 +218,31 @@ function Showcase() {
           </button>
 
           <div className="showcase-stats">
+
             <div className="showcase-stat">
-              <span className="stat-icon">◇</span>
+              <span className="stat-icon">✧</span>
               <div>
-                <strong>100+</strong>
-                <small>Projects Delivered</small>
+                <strong>Creative</strong>
+                <small>Modern Designs</small>
               </div>
             </div>
 
             <div className="showcase-stat">
-              <span className="stat-icon">♟</span>
+              <span className="stat-icon">◇</span>
               <div>
-                <strong>50+</strong>
-                <small>Happy Clients</small>
+                <strong>Business</strong>
+                <small>Focused Solutions</small>
               </div>
             </div>
 
             <div className="showcase-stat">
               <span className="stat-icon">◎</span>
               <div>
-                <strong>10+</strong>
-                <small>Countries</small>
+                <strong>Responsive</strong>
+                <small>Across All Devices</small>
               </div>
             </div>
+
           </div>
         </div>
 
@@ -446,8 +376,10 @@ function Showcase() {
               {previousProject && (
                 <button
                   className="showcase-side-project showcase-previous"
-                  onClick={goToPrevious}
-                  aria-label={`View ${previousProject.title}`}
+                  onClick={() =>
+                    openProjectDetails(previousProject)
+                  }
+                  aria-label={`View ${previousProject.title} design details`}
                 >
                   <img
                     src={previousProject.image}
@@ -462,9 +394,9 @@ function Showcase() {
               <button
                 className="showcase-main-project"
                 onClick={() =>
-                  setSelectedProject(activeProject)
+                  openProjectDetails(activeProject)
                 }
-                aria-label={`View ${activeProject.title}`}
+                aria-label={`View ${activeProject.title} design details`}
               >
                 <img
                   src={activeProject.image}
@@ -478,8 +410,10 @@ function Showcase() {
               {nextProject && (
                 <button
                   className="showcase-side-project showcase-next"
-                  onClick={goToNext}
-                  aria-label={`View ${nextProject.title}`}
+                  onClick={() =>
+                    openProjectDetails(nextProject)
+                  }
+                  aria-label={`View ${nextProject.title} design details`}
                 >
                   <img
                     src={nextProject.image}
@@ -492,8 +426,16 @@ function Showcase() {
 
               {/* PROJECT INFORMATION */}
               <div className="showcase-project-info">
-                <span className="showcase-available">
-                  <i /> Available
+
+                <span
+                  className={`showcase-available ${
+                    activeProject.status === "Sold"
+                      ? "is-sold"
+                      : ""
+                  }`}
+                >
+                  <i />
+                  {activeProject.status}
                 </span>
 
                 <h3>{activeProject.title}</h3>
@@ -511,14 +453,16 @@ function Showcase() {
                 <button
                   className="showcase-black-btn"
                   onClick={() =>
-                    setSelectedProject(activeProject)
+                    openProjectDetails(activeProject)
                   }
                 >
                   View Details <span>→</span>
                 </button>
+
               </div>
             </div>
 
+            {/* CAROUSEL DOTS */}
             <div className="showcase-carousel-dots">
               {filteredProjects.map((project, index) => (
                 <button
@@ -618,49 +562,6 @@ function Showcase() {
         </a>
       </section>
 
-      {/* TEMPORARY FULL-PAGE PREVIEW */}
-      {selectedProject && (
-        <div
-          className="showcase-modal"
-          onClick={() => setSelectedProject(null)}
-        >
-          <div
-            className="showcase-modal-content"
-            onClick={(event) => event.stopPropagation()}
-          >
-            <button
-              className="showcase-modal-close"
-              onClick={() => setSelectedProject(null)}
-              aria-label="Close preview"
-            >
-              ×
-            </button>
-
-            <div className="showcase-modal-heading">
-              <div>
-                <span>{selectedProject.category}</span>
-                <h2>{selectedProject.title}</h2>
-              </div>
-
-              <a
-                href={`https://wa.me/918114180041?text=${encodeURIComponent(
-                  `Hello ClickIconic, I am interested in the ${selectedProject.title} website design.`
-                )}`}
-                target="_blank"
-                rel="noreferrer"
-                className="showcase-black-btn"
-              >
-                Choose This Design →
-              </a>
-            </div>
-
-            <img
-              src={selectedProject.image}
-              alt={`${selectedProject.title} complete website screenshot`}
-            />
-          </div>
-        </div>
-      )}
     </main>
   );
 }

@@ -1,0 +1,1073 @@
+
+/* =========================================
+   WHO WE HELP PAGE
+========================================= */
+
+.who-page {
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 32px 30px;
+  color: #111;
+  font-family: "Montserrat Alternates", sans-serif;
+  box-sizing: border-box;
+}
+
+.who-page * {
+  box-sizing: border-box;
+}
+
+/* =========================================
+   TYPOGRAPHY
+========================================= */
+
+.who-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: #171717;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.4px;
+}
+
+.who-eyebrow::after {
+  content: "";
+  width: 25px;
+  height: 1px;
+  background: #999;
+}
+
+.who-page h1 {
+  font-size: 45px;
+  font-weight: 700;
+}
+
+.who-section-heading h2,
+.who-portfolio-heading h2,
+.who-final-cta-content h2 {
+  font-family: "Montserrat Alternates", sans-serif;
+  font-size: 32px;
+  font-weight: 700;
+}
+
+.who-industry-content h3,
+.who-featured-info h3,
+.who-side-project h4 {
+  font-size: 19px;
+  font-weight: 600;
+}
+
+.who-section-heading p,
+.who-portfolio-heading p,
+.who-hero-content p,
+.who-final-cta-content p {
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 1.55;
+}
+
+.who-industry-content p,
+.who-featured-info > p,
+.who-featured-info li,
+.who-side-project p {
+  font-size: 17px;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+/* =========================================
+   COMMON BUTTON
+========================================= */
+
+.who-primary-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 13px 21px;
+  border: none;
+  border-radius: 30px;
+  background: #101114;
+  color: #fff;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.who-primary-button:hover {
+  background: #183e70;
+  transform: translateY(-2px);
+}
+
+/* =========================================
+   HERO SECTION
+========================================= */
+
+.who-hero {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  align-items: center;
+  min-height: 285px;
+  gap: 20px;
+  margin: 0 -32px;
+  overflow: hidden;
+}
+
+.who-hero-content {
+  position: relative;
+  z-index: 2;
+  padding: 25px 0 25px 38px;
+}
+
+.who-hero-content h1 {
+  max-width: 520px;
+  margin: 12px 0;
+  color: #101114;
+  font-family: "Montserrat Alternates", sans-serif;
+  font-size: 45px;
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -1px;
+}
+
+.who-hero-content p {
+  max-width: 470px;
+  margin: 13px 0;
+  color: #222;
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.who-hero-image {
+  position: relative;
+  height: 285px;
+  overflow: hidden;
+  clip-path: ellipse(100% 110% at 100% 50%);
+}
+
+.who-hero-image > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.who-hero-image-overlay {
+  position: absolute;
+  top: 30%;
+  left: 38%;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-width: 260px;
+  color: #fff;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
+}
+
+.who-hero-image-overlay span {
+  font-size: 25px;
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.who-hero-image-overlay strong {
+  font-size: 15px;
+  font-weight: 500;
+}
+
+/* =========================================
+   INDUSTRIES SECTION
+========================================= */
+
+.who-industries-section {
+  padding: 8px 0 22px;
+}
+
+.who-section-heading {
+  margin-bottom: 15px;
+}
+
+.who-section-heading h2 {
+  margin: 5px 0;
+  color: #111;
+  font-family: "Montserrat Alternates", sans-serif;
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.who-section-heading p {
+  margin: 5px 0 0;
+  color: #333;
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+/* INDUSTRY HORIZONTAL SCROLL */
+
+.who-industry-grid {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 15px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 5px 2px 18px;
+  scroll-behavior: smooth;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: thin;
+  scrollbar-color: #aaa transparent;
+  -webkit-overflow-scrolling: touch;
+}
+
+.who-industry-card {
+  flex: 0 0 calc((100% - 45px) / 4);
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid #dedede;
+  border-radius: 12px;
+  background: #fff;
+  cursor: pointer;
+  scroll-snap-align: start;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.04);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.who-industry-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.09);
+}
+
+.who-industry-image {
+  height: 115px;
+  overflow: hidden;
+}
+
+.who-industry-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.who-industry-card:hover .who-industry-image img {
+  transform: scale(1.04);
+}
+
+.who-industry-content {
+  position: relative;
+  padding: 20px 15px 13px;
+}
+
+.who-industry-icon {
+  position: absolute;
+  top: -24px;
+  left: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 43px;
+  height: 43px;
+  border: 3px solid #fff;
+  border-radius: 50%;
+  background: #101114;
+  color: #fff;
+  font-size: 20px;
+}
+
+.who-industry-content h3 {
+  margin: 2px 0 6px;
+  color: #111;
+  font-family: inherit;
+  font-size: 19px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.who-industry-content p {
+  min-height: 50px;
+  margin: 0 0 9px;
+  color: #333;
+  font-size: 17px;
+  font-weight: 500;
+  line-height: 1.45;
+}
+
+.who-industry-content button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: #111;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+/* =========================================
+   PORTFOLIO SECTION
+========================================= */
+
+.who-portfolio-section {
+  margin-top: 0;
+  padding: 20px 22px;
+  border-radius: 16px;
+  background: #f0f4fa;
+}
+
+.who-portfolio-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 18px;
+}
+
+.who-portfolio-heading h2 {
+  margin: 5px 0;
+  color: #111;
+  font-family: "Montserrat Alternates", sans-serif;
+  font-size: 32px;
+  font-weight: 700;
+}
+
+.who-portfolio-heading p {
+  margin: 5px 0 0;
+  color: #333;
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+/* CATEGORY FILTERS */
+
+.who-filter-list {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.who-filter-list button {
+  padding: 9px 12px;
+  border: 1px solid #e0e3e8;
+  border-radius: 22px;
+  background: #fff;
+  color: #222;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.who-filter-list button:hover {
+  border-color: #111;
+}
+
+.who-filter-list button.active {
+  border-color: #101114;
+  background: #101114;
+  color: #fff;
+}
+
+/* =========================================
+   PORTFOLIO CONTENT
+   THREE COLUMN LAYOUT
+========================================= */
+
+.who-portfolio-content {
+  display: grid;
+  grid-template-columns:
+    minmax(0, 1.7fr)
+    minmax(220px, 0.75fr)
+    minmax(250px, 1fr);
+  align-items: stretch;
+  gap: 20px;
+}
+
+/* =========================================
+   FEATURED PROJECT IMAGE
+========================================= */
+
+.who-featured-project {
+  width: 100%;
+  height: 480px;
+  min-width: 0;
+  min-height: 480px;
+  align-self: stretch;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 3px 9px rgba(0, 0, 0, 0.10);
+}
+
+.who-featured-image {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  overflow: hidden;
+  border-radius: 12px;
+  background: #fff;
+}
+
+/*
+  IMPORTANT:
+  Main portfolio image uses CONTAIN.
+  This prevents the website screenshot from being cropped.
+*/
+
+.who-featured-image > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center center;
+}
+
+/* REMOVE IMAGE TEXT OVERLAY */
+
+.who-featured-image::after,
+.who-featured-image-content {
+  display: none !important;
+}
+
+/* =========================================
+   FEATURED PROJECT INFORMATION
+========================================= */
+
+.who-featured-info {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+  padding: 8px 3px;
+}
+
+.who-project-category {
+  display: inline-block;
+  padding: 7px 10px;
+  border-radius: 20px;
+  background: #dce9ff;
+  color: #174276;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.who-featured-info h3 {
+  margin: 12px 0 8px;
+  color: #111;
+  font-family: "Montserrat Alternates", sans-serif;
+  font-size: 19px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.who-featured-info > p {
+  margin: 0 0 15px;
+  color: #333;
+  font-size: 17px;
+  font-weight: 500;
+  line-height: 1.55;
+}
+
+.who-featured-info ul {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  padding: 0;
+  margin: 0 0 20px;
+  list-style: none;
+}
+
+.who-featured-info li {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  color: #222;
+  font-size: 17px;
+  font-weight: 500;
+  line-height: 1.45;
+}
+
+.who-featured-info li span {
+  flex-shrink: 0;
+  font-weight: 700;
+}
+
+/* =========================================
+   SIDE PROJECTS
+   VERTICAL SCROLL
+========================================= */
+
+.who-side-projects {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: 14px;
+  width: 100%;
+  height: 460px;
+  max-height: 460px;
+  min-width: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  padding: 0 8px 0 15px;
+  border-left: 1px solid #d5dce7;
+  scroll-behavior: smooth;
+  scrollbar-width: thin;
+  scrollbar-color: #aaa transparent;
+  -webkit-overflow-scrolling: touch;
+}
+
+.who-side-project {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 0 0 auto;
+  min-height: 75px;
+  padding: 7px;
+  border: 1px solid #e9ebef;
+  border-radius: 10px;
+  background: #fff;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+  transition: transform 0.2s ease;
+}
+
+.who-side-project:hover {
+  transform: translateX(3px);
+}
+
+.who-side-project > img {
+  display: block;
+  flex-shrink: 0;
+  width: 78px;
+  height: 58px;
+  border-radius: 7px;
+  object-fit: cover;
+}
+
+.who-side-project > div {
+  flex: 1;
+  min-width: 0;
+}
+
+.who-side-project h4 {
+  margin: 0 0 5px;
+  color: #111;
+  font-family: inherit;
+  font-size: 19px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.who-side-project p {
+  margin: 0;
+  color: #666;
+  font-size: 17px;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.who-side-arrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 27px;
+  height: 27px;
+  border: 1px solid #777;
+  border-radius: 50%;
+  font-size: 17px;
+}
+
+.who-no-projects {
+  padding: 25px 10px;
+  color: #777;
+  font-size: 17px;
+  font-weight: 500;
+}
+
+/* =========================================
+   WEBSITE BENEFITS SECTION
+========================================= */
+
+.who-benefits-section {
+  margin-top: 20px;
+  padding: 25px 20px 28px;
+  border-radius: 13px;
+  background: #fff;
+}
+
+.who-benefits-heading {
+  margin-bottom: 22px;
+}
+
+.who-benefits-heading .who-eyebrow {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.who-benefits-heading h2 {
+  margin: 8px 0 5px;
+  color: #111;
+  font-family: "Montserrat Alternates", sans-serif;
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.who-benefits-heading > p {
+  margin: 5px 0 0;
+  color: #333;
+  font-size: 17px;
+  font-weight: 500;
+}
+
+.who-benefits-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: center;
+}
+
+.who-benefit {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  padding: 5px 20px;
+  text-align: center;
+  border-right: 1px solid #d5d5d5;
+}
+
+.who-benefit:last-child {
+  border-right: none;
+}
+
+.who-benefit-icon {
+  margin-bottom: 8px;
+  font-size: 34px;
+  line-height: 1;
+  filter: grayscale(1);
+}
+
+.who-benefit h3 {
+  margin: 0 0 7px;
+  color: #111;
+  font-family: "Montserrat Alternates", sans-serif;
+  font-size: 19px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.who-benefit p {
+  max-width: 240px;
+  margin: 0;
+  color: #333;
+  font-size: 17px;
+  font-weight: 500;
+  line-height: 1.45;
+}
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 900px) {
+  .who-benefits-grid {
+    grid-template-columns: repeat(2, 1fr);
+    row-gap: 25px;
+  }
+
+  .who-benefit:nth-child(2) {
+    border-right: none;
+  }
+
+  .who-benefit:nth-child(3),
+  .who-benefit:nth-child(4) {
+    padding-top: 15px;
+  }
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 600px) {
+  .who-benefits-section {
+    padding: 20px 12px;
+  }
+
+  .who-benefits-heading h2 {
+    font-size: 25px;
+  }
+
+  .who-benefits-heading > p {
+    font-size: 15px;
+  }
+
+  .who-benefits-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 22px;
+  }
+
+  .who-benefit {
+    padding: 8px 10px;
+  }
+
+  .who-benefit h3 {
+    font-size: 15px;
+  }
+
+  .who-benefit p {
+    font-size: 13px;
+  }
+
+  .who-benefit-icon {
+    font-size: 29px;
+  }
+}
+
+/* =========================================
+   FINAL CTA
+========================================= */
+
+.who-final-cta {
+  position: relative;
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  align-items: center;
+  min-height: 215px;
+  margin: 20px -32px 0;
+  overflow: hidden;
+}
+
+.who-final-cta-content {
+  position: relative;
+  z-index: 2;
+  padding: 25px 0 25px 38px;
+}
+
+.who-final-cta-content h2 {
+  max-width: 470px;
+  margin: 8px 0;
+  color: #111;
+  font-family: "Montserrat Alternates", sans-serif;
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.who-final-cta-content p {
+  max-width: 400px;
+  margin: 8px 0 13px;
+  color: #333;
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.who-final-cta-image {
+  height: 215px;
+  overflow: hidden;
+  clip-path: ellipse(100% 115% at 100% 50%);
+}
+
+.who-final-cta-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 1050px) {
+  .who-portfolio-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .who-filter-list {
+    justify-content: flex-start;
+  }
+
+  .who-portfolio-content {
+    grid-template-columns: minmax(0, 1.3fr) minmax(200px, 0.8fr);
+  }
+
+  .who-featured-project,
+  .who-featured-image {
+    height: 380px;
+    min-height: 380px;
+  }
+
+  .who-side-projects {
+    grid-column: 1 / -1;
+    height: 380px;
+    max-height: 380px;
+    display: flex;
+    flex-direction: column;
+    padding: 15px 5px 0;
+    border-left: none;
+    border-top: 1px solid #d5dce7;
+  }
+
+  .who-stat {
+    gap: 8px;
+  }
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 760px) {
+  .who-page {
+    padding: 0 18px 25px;
+  }
+
+  .who-hero {
+    grid-template-columns: 1fr;
+    gap: 0;
+    margin: 0 -18px;
+  }
+
+  .who-hero-content {
+    padding: 30px 20px 20px;
+  }
+
+  .who-hero-content h1 {
+    max-width: 600px;
+    font-size: 36px;
+    line-height: 1.15;
+  }
+
+  .who-hero-content p {
+    font-size: 17px;
+  }
+
+  .who-hero-image {
+    height: 230px;
+    clip-path: none;
+  }
+
+  .who-hero-image-overlay {
+    left: 10%;
+  }
+
+  .who-section-heading h2,
+  .who-portfolio-heading h2,
+  .who-final-cta-content h2 {
+    font-size: 28px;
+  }
+
+  .who-section-heading p,
+  .who-portfolio-heading p,
+  .who-final-cta-content p {
+    font-size: 16px;
+  }
+
+  .who-eyebrow {
+    font-size: 13px;
+  }
+
+  .who-industry-card {
+    flex: 0 0 calc((100% - 15px) / 2);
+  }
+
+  .who-industry-content h3 {
+    font-size: 17px;
+  }
+
+  .who-industry-content p {
+    font-size: 14px;
+  }
+
+  .who-portfolio-section {
+    padding: 17px;
+  }
+
+  .who-portfolio-content {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .who-featured-project,
+  .who-featured-image {
+    width: 100%;
+    height: 300px;
+    min-height: 300px;
+  }
+
+  .who-featured-info {
+    padding: 10px 2px;
+  }
+
+  .who-featured-info h3 {
+    font-size: 19px;
+  }
+
+  .who-featured-info > p,
+  .who-featured-info li {
+    font-size: 15px;
+  }
+
+  .who-side-projects {
+    grid-column: auto;
+    height: 380px;
+    max-height: 380px;
+    display: flex;
+    flex-direction: column;
+    padding: 12px 5px 0;
+    border-left: none;
+    border-top: 1px solid #d5dce7;
+  }
+
+  .who-side-project h4 {
+    font-size: 16px;
+  }
+
+  .who-side-project p {
+    font-size: 14px;
+  }
+
+  .who-stats-section {
+    grid-template-columns: repeat(2, 1fr);
+    row-gap: 20px;
+  }
+
+  .who-stat:nth-child(2) {
+    border-right: none;
+  }
+
+  .who-final-cta {
+    grid-template-columns: 1fr;
+    margin: 20px -18px 0;
+  }
+
+  .who-final-cta-content {
+    padding: 25px 20px;
+  }
+
+  .who-final-cta-image {
+    height: 200px;
+    clip-path: none;
+  }
+}
+
+/* =========================================
+   SMALL MOBILE
+========================================= */
+
+@media (max-width: 480px) {
+  .who-hero-content h1 {
+    font-size: 32px;
+  }
+
+  .who-section-heading h2,
+  .who-portfolio-heading h2,
+  .who-final-cta-content h2 {
+    font-size: 26px;
+  }
+
+  .who-industry-grid {
+    gap: 10px;
+  }
+
+  .who-industry-card {
+    flex-basis: calc((100% - 10px) / 2);
+  }
+
+  .who-industry-image {
+    height: 100px;
+  }
+
+  .who-industry-content {
+    padding: 19px 10px 12px;
+  }
+
+  .who-industry-content h3 {
+    font-size: 15px;
+  }
+
+  .who-industry-content p {
+    min-height: 42px;
+    font-size: 13px;
+  }
+
+  .who-industry-content button {
+    font-size: 13px;
+  }
+
+  .who-industry-icon {
+    left: 10px;
+    width: 39px;
+    height: 39px;
+  }
+
+  .who-filter-list {
+    gap: 5px;
+  }
+
+  .who-filter-list button {
+    padding: 8px 9px;
+    font-size: 11px;
+  }
+
+  .who-featured-project,
+  .who-featured-image {
+    height: 240px;
+    min-height: 240px;
+  }
+
+  .who-side-projects {
+    height: 350px;
+    max-height: 350px;
+  }
+
+  .who-stats-section {
+    padding: 17px 8px;
+  }
+
+  .who-stat {
+    justify-content: flex-start;
+    padding: 0 7px;
+  }
+
+  .who-stat-icon {
+    font-size: 25px;
+  }
+
+  .who-stat strong {
+    font-size: 20px;
+  }
+
+  .who-stat p {
+    font-size: 11px;
+  }
+}
